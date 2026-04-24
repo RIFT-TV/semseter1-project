@@ -1,10 +1,39 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Logo from "./Logo.png";
 import "./project.css";
-import products from "./products.json";
+// import products from"./products.json";
+
 
 function Chic() {
-  return (
+  const [dateTime, setDateTime] = useState("");
+const [location, setLocation] = useState("Loading location...");
+
+useEffect(() => {
+  const updateTime = () => {
+    const now = new Date();
+    setDateTime(now.toLocaleString());
+  };
+
+  updateTime();
+  const interval = setInterval(updateTime, 1000);
+
+  return () => clearInterval(interval);
+}, []);
+
+useEffect(() => {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      () => {
+        setLocation(""); 
+      },
+      () => {
+        setLocation("Location unavailable");
+      }
+    );
+  }
+}, []);
+    return (
+    
     <>
      
       <div className="header-top">
@@ -84,11 +113,11 @@ function Chic() {
         </div>
       </div>
 
+<div className="ticker-bar">
+  {dateTime} | {location}
+</div>
+</>
 
-      <div className="ticker-bar">
-        Loading date, time & location...
-      </div>
-    </>
   );
 }
 
