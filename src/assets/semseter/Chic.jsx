@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from "react";
-import Logo from "./Logo.png";
+
+import logo from 'C:/Users/user/Desktop/semseter 1 project/semseter1-project/src/assets/semseter/Logo.png';
+import icon from 'C:/Users/user/Desktop/semseter 1 project/semseter1-project/src/assets/icon.png';
 import "./project.css";
-// import products from"./products.json";
+//import products from "./products.json";
 
 
 function Chic() {
@@ -39,7 +41,7 @@ useEffect(() => {
       <div className="header-top">
         <div className="logo-area">
           <img
-            src={Logo}
+            src={logo}
             alt="logo"
             style={{ filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.1))" }}
           />
@@ -52,21 +54,30 @@ useEffect(() => {
         </div>
       </div>
 
-      <div className="nav-menu">
-        <a href="#ceiling">CEILING LIGHTS</a>
-        <a href="#wall">WALL LIGHTS</a>
-        <a href="#lamps">LAMPS</a>
-        <a href="#outdoor">OUTDOOR LIGHTS</a>
-        <a href="#fans">FANS</a>
-        <a href="#accents">HOME ACCENTS</a>
-        <a href="#led">LED LIGHTS</a>
-        <a href="#offersSection">OFFERS</a>
-        <a href="#gallery">GALLERY</a>
-        <a href="#feedback">FEEDBACK</a>
-        <a href="#aboutus">ABOUT</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contact">CONTACT</a>
-      </div>
+
+      
+      <div className="horizontal-nav-wrapper">
+  <div className="hamburger-icon">
+    <img src={icon} alt="icon" style={{ filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.1))" }}/>
+  </div>
+
+ 
+  <nav className="horizontal-menu">
+     <a href="#ceiling">CEILING LIGHTS</a>
+    <a href="#wall">WALL LIGHTS</a>
+    <a href="#lamps">LAMPS</a>
+    <a href="#outdoor">OUTDOOR LIGHTS</a>
+    <a href="#fans">FANS</a>
+    <a href="#accents">HOME ACCENTS</a>
+    <a href="#led">LED LIGHTS</a>
+    <a href="#offersSection">OFFERS</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#feedback">FEEDBACK</a>
+    <a href="#aboutus">ABOUT</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</div>
 
       <div className="brand-filter">
         <span>

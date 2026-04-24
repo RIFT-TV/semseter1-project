@@ -182,3 +182,64 @@
     border-right-color: var(--border);
   }
 }
+.icon{
+  width: 10%;
+  height: 10%;
+}
+
+.horizontal-nav-wrapper {
+  display: flex;
+  align-items: center;
+  background-color: #1a1a1a; 
+  width: fit-content;
+  border-radius: 30px; 
+  padding: 5px;
+  margin: 10px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  overflow: hidden;
+}
+
+.hamburger-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8b6946;
+  font-size: 20px;
+  flex-shrink: 0; 
+}
+
+.horizontal-menu {
+  display: flex;
+  align-items: center;
+  max-width: 0; 
+  opacity: 0;
+  transition: max-width 0.5s ease, opacity 0.3s ease;
+}
+
+.horizontal-nav-wrapper:hover {
+  background-color: #2a2a2a;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.horizontal-nav-wrapper:hover .horizontal-menu {
+  max-width: 75%; 
+  opacity: 1;
+  padding: 0 15px;
+}
+
+.horizontal-menu a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 10px 15px;
+  letter-spacing: 1px;
+  transition: color 0.3s;
+}
+
+.horizontal-menu a:hover {
+  color: #8b6946;
+}
