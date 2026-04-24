@@ -6,7 +6,6 @@ import products from "./products.json";
 function Chic() {
   return (
     <>
-     
       <div className="header-top">
         <div className="logo-area">
           <img
@@ -47,12 +46,22 @@ function Chic() {
         <button className="reset-filter">Show All</button>
       </div>
 
-      
       <div className="container">
         <div id="dynamicSections"></div>
       </div>
 
-    
+      <div>
+        {products.map((item) => (
+          <div key={item.id}>
+            <img src={item.image} alt={item.productName} width="200" />
+            <h3>{item.productName}</h3>
+            <p>{item.manufacturer}</p>
+            <p>{item.brand}</p>
+            <p>{item.price}</p>
+          </div>
+        ))}
+      </div>
+
       <div className="footer-links">
         <div className="footer-col">
           <h4>Site Map</h4>
@@ -83,7 +92,6 @@ function Chic() {
           </div>
         </div>
       </div>
-
 
       <div className="ticker-bar">
         Loading date, time & location...
