@@ -182,7 +182,7 @@
       margin-bottom: 28px;
       color: #2a241e;
     }
-    .products-grid {
+    .product-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 28px;

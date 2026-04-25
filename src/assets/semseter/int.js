@@ -41,10 +41,10 @@ const categoryMap = {
 
     
     const offersHtml = `<section id="offersSection"><h2 class="section-title">SPECIAL OFFERS</h2><div class="offers-grid">
-      <div class="offer-card"><i class="fas fa-tag fa-2x" style="color:#c28b3b"></i><h3>Spring Clearance</h3><p>Up to 30% off on chandeliers</p><small>Use code CHIC30</small></div>
-      <div class="offer-card"><i class="fas fa-lightbulb fa-2x"></i><h3>LED Smart Bundle</h3><p>Buy 2 Smart Bulbs → Free Hub</p><small>Ends soon</small></div>
-      <div class="offer-card"><i class="fas fa-fan fa-2x"></i><h3>Fan + Light Combo</h3><p>$50 OFF on any fan + ceiling light</p></div>
-      <div class="offer-card"><i class="fas fa-gift"></i><h3>Free Shipping</h3><p>Orders over $199</p></div>
+      <div className="offer-card"><i className="fas fa-tag fa-2x" style="color:#c28b3b"></i><h3>Spring Clearance</h3><p>Up to 30% off on chandeliers</p><small>Use code CHIC30</small></div>
+      <div className="offer-card"><i className="fas fa-lightbulb fa-2x"></i><h3>LED Smart Bundle</h3><p>Buy 2 Smart Bulbs → Free Hub</p><small>Ends soon</small></div>
+      <div className="offer-card"><i className="fas fa-fan fa-2x"></i><h3>Fan + Light Combo</h3><p>$50 OFF on any fan + ceiling light</p></div>
+      <div className="offer-card"><i className="fas fa-gift"></i><h3>Free Shipping</h3><p>Orders over $199</p></div>
     </div></section>`;
     container.insertAdjacentHTML("beforeend", offersHtml);
 
