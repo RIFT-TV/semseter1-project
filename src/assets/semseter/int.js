@@ -13,14 +13,14 @@ const categoryMap = {
     
     const cats = ["ceiling","wall","lamps","outdoor","fans","accent"];
     for(let cat of cats) {
-      let filtered = products.filter(p => p.category === cat && (activeBrands.size===0 || activeBrands.has(p.brand)));
+      let filtered = productsucts.filter(p => p.category === cat && (activeBrands.size===0 || activeBrands.has(p.brand)));
       if(filtered.length === 0 && activeBrands.size>0) continue;
       const sectionDiv = document.createElement("section");
       sectionDiv.id = cat;
-      sectionDiv.innerHTML = `<h2 class="section-title">${categoryMap[cat]}</h2><div class="products-grid" id="grid-${cat}"></div>`;
+      sectionDiv.innerHTML = `<h2 class="section-title">${categoryMap[cat]}</h2><div class="productsucts-grid" id="grid-${cat}"></div>`;
       container.appendChild(sectionDiv);
-      const grid = sectionDiv.querySelector(`.products-grid`);
-      filtered.forEach(prod => grid.appendChild(createProductCard(prod)));
+      const grid = sectionDiv.querySelector(`.productsucts-grid`);
+      filtered.forEach(products => grid.appendChild(createproductsuctCard(products)));
     }
    
     const ledSection = document.createElement("section");
@@ -28,12 +28,12 @@ const categoryMap = {
     ledSection.innerHTML = `<h2 class="section-title">LED LIGHTS COLLECTION</h2>`;
     const ledContainer = document.createElement("div");
     for(let [key, label] of Object.entries(ledSubGroups)) {
-      let ledItems = products.filter(p => p.category === key && (activeBrands.size===0 || activeBrands.has(p.brand)));
+      let ledItems = productsucts.filter(p => p.category === key && (activeBrands.size===0 || activeBrands.has(p.brand)));
       if(ledItems.length === 0 && activeBrands.size>0) continue;
       const subDiv = document.createElement("div");
-      subDiv.innerHTML = `<h3 style="margin: 25px 0 12px 0; font-weight:600;">✨ ${label}</h3><div class="products-grid" id="led-${key}"></div>`;
-      const subGrid = subDiv.querySelector(".products-grid");
-      ledItems.forEach(prod => subGrid.appendChild(createProductCard(prod)));
+      subDiv.innerHTML = `<h3 style="margin: 25px 0 12px 0; font-weight:600;">✨ ${label}</h3><div class="productsucts-grid" id="led-${key}"></div>`;
+      const subGrid = subDiv.querySelector(".productsucts-grid");
+      ledItems.forEach(products => subGrid.appendChild(createproductsuctCard(products)));
       ledContainer.appendChild(subDiv);
     }
     ledSection.appendChild(ledContainer);
@@ -63,22 +63,22 @@ const categoryMap = {
 
     
     const infoHtml = `<section id="aboutus"><h2 class="section-title">About Chic Lighting</h2><p>Since 1971, Chic Lighting & Design delivers unique lighting and accessories — from elegant traditional to refined contemporary. Specializing in LED Lights, Chandeliers, Pendant Lighting, we blend craftsmanship with modern innovation.</p></section>
-    <section id="faq"><h2 class="section-title">FAQ</h2><div style="background:#fff6ea; padding:20px; border-radius:30px;"><p><strong>Q: Do you offer international shipping?</strong> Yes, worldwide shipping available.</p><p><strong>Q: Warranty?</strong> 2-year warranty on all LED products.</p><p><strong>Q: Can I return?</strong> 30-day hassle-free returns.</p></div></section>
+    <section id="faq"><h2 class="section-title">FAQ</h2><div style="background:#fff6ea; padding:20px; border-radius:30px;"><p><strong>Q: Do you offer international shipping?</strong> Yes, worldwide shipping available.</p><p><strong>Q: Warranty?</strong> 2-year warranty on all LED productsucts.</p><p><strong>Q: Can I return?</strong> 30-day hassle-free returns.</p></div></section>
     <section id="contact"><h2 class="section-title">Contact Us</h2><p><i class="fas fa-phone-alt"></i> +1 (800) 456-7890 &nbsp;|&nbsp; <i class="fas fa-envelope"></i> hello@chiclighting.com</p><p>📍 5th Avenue Lighting District, New York, NY</p></section>`;
     container.insertAdjacentHTML("beforeend", infoHtml);
   }
 
-  function createProductCard(prod) {
+  function createproductsuctCard(products) {
     const card = document.createElement("div");
-    card.className = "product-card";
-    card.setAttribute("data-brand", prod.brand);
+    card.className = "productsuct-card";
+    card.setAttribute("data-brand", products.brand);
     card.innerHTML = `
-      <img src="${prod.img}" alt="${prod.name}" loading="lazy">
+      <img src="${products.img}" alt="${products.name}" loading="lazy">
       <div class="card-body">
-        <div class="product-brand">${prod.brand}</div>
-        <div class="product-name">${prod.name}</div>
-        <div class="spec">${prod.spec}</div>
-        <div class="price">${prod.price}</div>
+        <div class="productsuct-brand">${products.brand}</div>
+        <div class="productsuct-name">${products.name}</div>
+        <div class="spec">${products.spec}</div>
+        <div class="price">${products.price}</div>
       </div>
     `;
     return card;
@@ -92,7 +92,7 @@ const categoryMap = {
   }
 
   function initBrandFilterUI() {
-    const brandsSet = new Set(products.map(p => p.brand));
+    const brandsSet = new Set(productsucts.map(p => p.brand));
     const container = document.getElementById("brandFilterGroup");
     container.innerHTML = "";
     brandsSet.forEach(brand => {
