@@ -111,7 +111,13 @@ export default function Chic() {
   };
 
   const downloadDOC = () => {
-    const content = `Chic Lighting & Design - Complete Description\n\nSince 1971, unique lighting and accessories...`;
+    const content = `Chic Lighting & Design has its presence since 1971. We offer unique lighting and
+accessories from the most elegant traditional to refined contemporary for today’s eclectic
+interiors.
+Chic Lighting & Design is an online retailer that specializes in LED Lights, Lamps,
+Chandeliers and Pendant lighting. We have a range of collections that include; crystal
+chandeliers, traditional chandeliers, modern chandeliers, glass pendant lights, industrial
+and retro pendant lights, metal pendant lights and many more.`;
     const blob = new Blob([content], { type: "application/msword" });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
@@ -353,7 +359,7 @@ const ProductCard = ({ product }) => (
 
         <section id="aboutus" ref={(el) => (sectionRefs.current["aboutus"] = el)}>
           <h2 className="section-title">About Chic Lighting</h2>
-          <p>Chic Lighting &amp; Design has its presence since 1971. We offer unique lighting and
+          <p>Chic Lighting & Design has its presence since 1971. We offer unique lighting and
 accessories from the most elegant traditional to refined contemporary for today’s eclectic
 interiors.<br/>
 Chic Lighting & Design is an online retailer that specializes in LED Lights, Lamps,
